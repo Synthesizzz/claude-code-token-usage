@@ -865,9 +865,9 @@ const lapsedBand = async ($: Engine, on: On, handoff: string | null, isWorking =
   return { band, toasts, submitted, cleared }
 }
 
-// Hand off waits for 250k (Decisions 2026-11-13): under it, a lapse compacts
+// Hand off waits for 300k (Decisions 2026-11-13): under it, a lapse compacts
 // even with a message set.
-test('with a handoff set, the lapsed band under 250k offers Compact, not Hand off', async ($, on) => {
+test('with a handoff set, the lapsed band under 300k offers Compact, not Hand off', async ($, on) => {
   world(on)
 
   const { band, submitted, cleared } = await lapsedBand($, on, 'Hand off now')
@@ -878,10 +878,10 @@ test('with a handoff set, the lapsed band under 250k offers Compact, not Hand of
   expect(cleared).toEqual([])
 })
 
-test("with a handoff set, the lapsed band at 250k or more offers Hand off, and a press sends the message as the person's own", async ($, on) => {
+test("with a handoff set, the lapsed band at 300k or more offers Hand off, and a press sends the message as the person's own", async ($, on) => {
   world(on)
 
-  const { band, submitted, cleared } = await lapsedBand($, on, 'Hand off now', false, 260_000)
+  const { band, submitted, cleared } = await lapsedBand($, on, 'Hand off now', false, 310_000)
   const button = await band.find({ type: 'Button', key: 'fresh' })
 
   expect(button?.props.label).toBe('Hand off')
