@@ -2,6 +2,11 @@
 
 What each version of token-usage added or changed, newest first. Versions before 0.5.2 came before the repository, and 0.10 to 0.12 have no commit of their own: their work is in 0.13.0.
 
+## 0.59.0
+
+- Hand off and Park are offered from 300k, not 250k, on all three paths: the lapsed cache, the full context, and Park before quiet hours or a lapse. Under 300k each is Compact. This is the same line as the handoff mod and the hub. Over 462 sessions replayed, 300k saved the most, with about half the hand-offs of 250k.
+- Where the handoff mod's `/handoff` is there, the band offers no move from 300k, and Compact under it.
+
 ## 0.58.0
 
 - The cache's time is read, not only learned: after a main turn that wrote to the cache, a small script of the mod's own (`tools/last-ttl.mjs`, run with `node`) reads the end of the session's transcript and finds how long the last reply's cache write lasts, 5 minutes or an hour. That time wins over the one learned from the pauses and over the default hour, so a session on a five-minute cache counts down five minutes from its first turn. The pointer on the countdown and the pane say `cache lapses after ~1h idle · as the last reply set it`.
