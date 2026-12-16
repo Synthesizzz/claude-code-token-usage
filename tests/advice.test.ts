@@ -53,6 +53,7 @@ test("after a lapse, Keep going says the cache's price at the model's own rate",
   expect(keep(cacheRates('claude-sonnet-5-5', null).read)).toContain('at a twentieth of the price.')
   expect(keep(cacheRates('claude-opus-5-5', null).read)).toContain('at a twentieth of the price.')
   expect(keep(cacheRates('claude-fable-5-1', null).read)).toContain('at a fortieth of the price.')
+  expect(keep(cacheRates('claude-fable-5-2', null).read)).toContain('at a fortieth of the price.')
   expect(keep(cacheRates('claude-haiku-5-5', null).read)).toContain('at a tenth of the price.')
 })
 

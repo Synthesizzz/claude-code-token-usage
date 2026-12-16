@@ -2,6 +2,10 @@
 
 What each version of token-usage added or changed, newest first. Versions before 0.5.2 came before the repository, and 0.10 to 0.12 have no commit of their own: their work is in 0.13.0.
 
+## 0.58.1
+
+- A cache read on Fable 5.2 is priced at a fortieth of the input price, as on Fable 5.1 (the models overview, 2026-12-11). Before, the model had no row and read at the tenth, so the price per step and the hints said four times the read's cost.
+
 ## 0.58.0
 
 - The cache's time is read, not only learned: after a main turn that wrote to the cache, a small script of the mod's own (`tools/last-ttl.mjs`, run with `node`) reads the end of the session's transcript and finds how long the last reply's cache write lasts, 5 minutes or an hour. That time wins over the one learned from the pauses and over the default hour, so a session on a five-minute cache counts down five minutes from its first turn. The pointer on the countdown and the pane say `cache lapses after ~1h idle · as the last reply set it`.

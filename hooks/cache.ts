@@ -192,9 +192,11 @@ export const COMPACT_WORTH = 60_000
 // quarter more for five minutes and twice the price for an hour. Where the
 // time is not learned yet, the hour: a subscription's own, and the dearer.
 // A read is a tenth, but a twentieth on Opus 5.5 and Sonnet 5.5 and a
-// fortieth on Fable 5.1 and Mythos 5.1 (the models overview, 2026-10-18); a
+// fortieth on Fable 5.2, Fable 5.1 and Mythos 5.1 (the models overview,
+// 2026-12-11, which names the two Fables; Mythos 5.1 from 2026-10-18); a
 // model not named here, or none seen yet, reads at the tenth.
 const READS: readonly (readonly [string, number])[] = [
+  ['fable-5-2', 0.025],
   ['fable-5-1', 0.025],
   ['mythos-5-1', 0.025],
   ['opus-5-5', 0.05],
