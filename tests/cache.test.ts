@@ -124,6 +124,13 @@ test("a cache read is priced by the model's own rate, a write by how long the ca
   expect(cacheRates('Claude Sonnet 5.5', null)).toEqual({ read: 0.05, write: 2 })
   expect(cacheRates('claude-opus-5-5', 60 * MINUTE)).toEqual({ read: 0.05, write: 2 })
   expect(cacheRates('claude-opus-5-5[1m]', 60 * MINUTE)).toEqual({ read: 0.05, write: 2 })
+  // Mythos 5.2 reads as Fable 5.2 does; Opus 5.6 and Sonnet 5.6 as 5.5
+  // (the pricing page, 2026-12-22).
+  expect(cacheRates('claude-mythos-5-2', 60 * MINUTE)).toEqual({ read: 0.025, write: 2 })
+  expect(cacheRates('claude-opus-5-6', 60 * MINUTE)).toEqual({ read: 0.05, write: 2 })
+  expect(cacheRates('claude-opus-5-6[1m]', 60 * MINUTE)).toEqual({ read: 0.05, write: 2 })
+  expect(cacheRates('claude-sonnet-5-6', 5 * MINUTE)).toEqual({ read: 0.05, write: 1.25 })
+  expect(cacheRates('Claude Sonnet 5.6', null)).toEqual({ read: 0.05, write: 2 })
   expect(cacheRates('Claude Fable 5.1', null)).toEqual({ read: 0.025, write: 2 })
   expect(cacheRates('claude-mythos-5-1', 60 * MINUTE)).toEqual({ read: 0.025, write: 2 })
   // Haiku 5.5, Fable 5 and a model not known read at the usual tenth; no
