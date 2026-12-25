@@ -31,8 +31,10 @@ export const KEPT_TURNS = 5
 export const QUIET_SOON_MS = 30 * 60_000
 // Hand off and Park are offered only from this context on; under it the band
 // compacts (Decisions 2026-11-13: a fresh session that reads the last handoff
-// starts near 140k, so handing off earlier gains little).
-export const HANDOFF_AT = 250_000
+// starts near 140k, so handing off earlier gains little). 300k, the same as the
+// handoff mod (Decisions 2026-11-15: it saved the most over 462 sessions
+// replayed, with about half the hand-offs of the line before).
+export const HANDOFF_AT = 300_000
 
 const HEAVY_AT = 70
 const HOUR_MS = 60 * 60_000
@@ -102,7 +104,7 @@ export type Seen = {
   quietSoon: boolean
   isSoon: boolean
   handoff: string
-  // The handoff mod's /handoff is there: its card hands off from 250k, so the
+  // The handoff mod's /handoff is there: its card hands off from 300k, so the
   // band offers no move there, and Hand off and Park nowhere.
   hasCommand: boolean
   payback: number | null
@@ -142,7 +144,7 @@ export const nextMove = (seen: Seen): Move | null => {
   const size = tokens === null ? `${Math.round(percent ?? 0)}%` : shortTokens(tokens)
   const isHandOffSize = tokens !== null && tokens >= HANDOFF_AT
 
-  // From 250k the handoff mod's card is the one move (Decisions 2026-11-14):
+  // From 300k the handoff mod's card is the one move (Decisions 2026-11-14):
   // the band offers none, not even Compact.
   if (seen.hasCommand && isHandOffSize) {
     return null

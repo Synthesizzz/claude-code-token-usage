@@ -110,7 +110,7 @@ test('before quiet hours a heavy context parks: the hand-off goes, and the conte
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.command.run({ ...TYPED, command: 'tokens', args: 'alerts quiet 22-8' })
   await $.command.run({ ...TYPED, command: 'tokens', args: 'handoff Write the handoff now.' })
-  await $.session.measure(sized(250_000))
+  await $.session.measure(sized(300_000))
 
   const ui = await $.ui.mount({ plugin: PLUGIN, surface: 'desktop', ...band() })
   const button = await ui.find({ type: 'Button', key: 'park' })
@@ -138,7 +138,7 @@ test('Park with no hand-off message is a Compact, and the band says Compact', as
   world(on, new Date(2026, 10, 10, 21, 40).getTime())
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.command.run({ ...TYPED, command: 'tokens', args: 'alerts quiet 22-8' })
-  await $.session.measure(sized(250_000))
+  await $.session.measure(sized(300_000))
 
   const ui = await $.ui.mount({ plugin: PLUGIN, surface: 'desktop', ...band() })
 
@@ -153,7 +153,7 @@ test('while a turn runs the band offers no Park', async ($, on) => {
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.command.run({ ...TYPED, command: 'tokens', args: 'alerts quiet 22-8' })
   await $.command.run({ ...TYPED, command: 'tokens', args: 'handoff Write the handoff now.' })
-  await $.session.measure(sized(250_000))
+  await $.session.measure(sized(300_000))
 
   const ui = await $.ui.mount({ plugin: PLUGIN, surface: 'desktop', ...band(true) })
 
@@ -175,7 +175,7 @@ test('a full context hands off where a message is set, on a narrow terminal too'
   }
 })
 
-// Where the handoff mod is there, its card hands off from 250k (Decisions
+// Where the handoff mod is there, its card hands off from 300k (Decisions
 // 2026-11-14): the band offers no move there, and never Hand off or Park.
 // A press runs nothing of the handoff mod's.
 const withHandoff = (on: On) => {
@@ -218,14 +218,14 @@ test('with /handoff there, a full context offers no move, a hand-off message set
   expect(submitted).toEqual([])
 })
 
-test('with /handoff there, before quiet hours at 250k the band offers no Park and sends nothing', async ($, on) => {
+test('with /handoff there, before quiet hours at 300k the band offers no Park and sends nothing', async ($, on) => {
   const { submitted, compactions } = world(on, new Date(2026, 10, 10, 21, 40).getTime())
   const ran = withHandoff(on)
 
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.command.run({ ...TYPED, command: 'tokens', args: 'alerts quiet 22-8' })
   await $.command.run({ ...TYPED, command: 'tokens', args: 'handoff Write the handoff now.' })
-  await $.session.measure(sized(250_000))
+  await $.session.measure(sized(300_000))
 
   const ui = await $.ui.mount({ plugin: PLUGIN, surface: 'desktop', ...band() })
 
@@ -238,7 +238,7 @@ test('with /handoff there, before quiet hours at 250k the band offers no Park an
   expect(compactions()).toBe(0)
 })
 
-test('with /handoff there, under 250k the band offers Compact on every path, never Hand off or Park', async ($, on) => {
+test('with /handoff there, under 300k the band offers Compact on every path, never Hand off or Park', async ($, on) => {
   const { compactions } = world(on, new Date(2026, 10, 10, 21, 40).getTime())
   const ran = withHandoff(on)
 

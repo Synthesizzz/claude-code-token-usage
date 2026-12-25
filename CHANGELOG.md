@@ -2,6 +2,11 @@
 
 What each version of token-usage added or changed, newest first. Versions before 0.5.2 came before the repository, and 0.10 to 0.12 have no commit of their own: their work is in 0.13.0.
 
+## 0.59.0
+
+- Hand off and Park are offered from 300k, not 250k, on all three paths: the lapsed cache, the full context, and Park before quiet hours or a lapse. Under 300k each is Compact. This is the same line as the handoff mod. Over 462 sessions replayed, 300k saved the most, with about half the hand-offs of 250k.
+- Where the handoff mod's `/handoff` is there, the band offers no move from 300k, and Compact under it.
+
 ## 0.58.2
 
 - A cache read on Opus 5.6 and Sonnet 5.6 is priced at a twentieth of the input price, as on Opus 5.5 and Sonnet 5.5 (the pricing page, 2026-12-22). Before, neither model had a row and both read at the tenth, so the price per step and the hints said twice the read's cost.

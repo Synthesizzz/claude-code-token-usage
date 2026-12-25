@@ -24,50 +24,50 @@ const keyOf = (value: Seen) => nextMove(value)?.key ?? null
 
 test('a running turn compacts after it where the context is full, else waits', () => {
   expect(nextMove(seen(410_000, { isWorking: true }))).toMatchObject({ key: 'compactAfter', label: 'Compact after' })
-  expect(keyOf(seen(250_000, { isWorking: true, quietSoon: true }))).toBe(null)
+  expect(keyOf(seen(300_000, { isWorking: true, quietSoon: true }))).toBe(null)
 })
 
-test('a lapsed cache over 50k compacts under 250k, a hand-off message or not', () => {
+test('a lapsed cache over 50k compacts under 300k, a hand-off message or not', () => {
   expect(nextMove(seen(120_000, { cache: { phase: 'gone' }, handoff: 'Write a handoff.' }))).toMatchObject({ key: 'compact', label: 'Compact' })
-  expect(nextMove(seen(249_999, { cache: { phase: 'gone' }, hasCommand: true }))).toMatchObject({ key: 'compact', label: 'Compact' })
+  expect(nextMove(seen(299_999, { cache: { phase: 'gone' }, hasCommand: true }))).toMatchObject({ key: 'compact', label: 'Compact' })
   expect(nextMove(seen(120_000, { cache: { phase: 'gone' } }))).toMatchObject({ key: 'compact', label: 'Compact' })
   expect(keyOf(seen(40_000, { cache: { phase: 'gone' } }))).toBe(null)
 })
 
-test('a lapsed cache at 250k or more hands off with a message, else compacts', () => {
-  expect(nextMove(seen(250_000, { cache: { phase: 'gone' }, handoff: 'Write a handoff.' }))).toMatchObject({ key: 'fresh', label: 'Hand off' })
-  expect(nextMove(seen(260_000, { cache: { phase: 'gone' } }))).toMatchObject({ key: 'compact', label: 'Compact' })
+test('a lapsed cache at 300k or more hands off with a message, else compacts', () => {
+  expect(nextMove(seen(300_000, { cache: { phase: 'gone' }, handoff: 'Write a handoff.' }))).toMatchObject({ key: 'fresh', label: 'Hand off' })
+  expect(nextMove(seen(310_000, { cache: { phase: 'gone' } }))).toMatchObject({ key: 'compact', label: 'Compact' })
 })
 
-test('Hand off waits for 250k on every path: the lapse, the full context and Park', () => {
-  // A small window is full by its share well under 250k: it compacts.
+test('Hand off waits for 300k on every path: the lapse, the full context and Park', () => {
+  // A small window is full by its share well under 300k: it compacts.
   const small = { percent: 90, cache: null }
   expect(nextMove(seen(180_000, { ...small, handoff: 'Write a handoff.' }))).toMatchObject({ key: 'compact' })
-  // Park before quiet hours: under 250k a compaction, from it Park.
+  // Park before quiet hours: under 300k a compaction, from it Park.
   const heavy = (tokens: number) => seen(tokens, { percent: 80, quietSoon: true, handoff: 'Write a handoff.' })
   expect(nextMove(heavy(200_000))).toMatchObject({ key: 'compact', label: 'Compact' })
-  expect(nextMove(heavy(250_000))).toMatchObject({ key: 'park', label: 'Park' })
-  expect(nextMove(heavy(250_000))?.reason).toContain('Park sends your hand-off message')
+  expect(nextMove(heavy(300_000))).toMatchObject({ key: 'park', label: 'Park' })
+  expect(nextMove(heavy(300_000))?.reason).toContain('Park sends your hand-off message')
 })
 
-// Decisions 2026-11-14: where the handoff mod is there its card owns 250k and
+// Decisions 2026-11-14: where the handoff mod is there its card owns 300k and
 // more, so the band offers no move there; under it, Compact as ever.
-test('with /handoff there, 250k or more has no move on any path, a message set or not', () => {
+test('with /handoff there, 300k or more has no move on any path, a message set or not', () => {
   const handed = (tokens: number, more: Partial<Seen> = {}) => seen(tokens, { hasCommand: true, handoff: 'Write a handoff.', ...more })
 
-  expect(keyOf(handed(250_000, { cache: { phase: 'gone' } }))).toBe(null)
-  expect(keyOf(handed(260_000, { percent: 80, quietSoon: true }))).toBe(null)
-  expect(keyOf(handed(260_000, { percent: 80, cache: { phase: 'near' } }))).toBe(null)
+  expect(keyOf(handed(300_000, { cache: { phase: 'gone' } }))).toBe(null)
+  expect(keyOf(handed(310_000, { percent: 80, quietSoon: true }))).toBe(null)
+  expect(keyOf(handed(310_000, { percent: 80, cache: { phase: 'near' } }))).toBe(null)
   expect(keyOf(handed(410_000))).toBe(null)
   expect(keyOf(handed(410_000, { isWorking: true }))).toBe(null)
   expect(keyOf(handed(300_000, { payback: 1 }))).toBe(null)
-  expect(keyOf(handed(260_000, { isSoon: true }))).toBe(null)
+  expect(keyOf(handed(310_000, { isSoon: true }))).toBe(null)
 })
 
-test('with /handoff there, under 250k the move is Compact, never Hand off or Park', () => {
+test('with /handoff there, under 300k the move is Compact, never Hand off or Park', () => {
   const handed = (tokens: number, more: Partial<Seen> = {}) => seen(tokens, { hasCommand: true, handoff: 'Write a handoff.', ...more })
 
-  expect(nextMove(handed(249_999, { cache: { phase: 'gone' } }))).toMatchObject({ key: 'compact', label: 'Compact' })
+  expect(nextMove(handed(299_999, { cache: { phase: 'gone' } }))).toMatchObject({ key: 'compact', label: 'Compact' })
   expect(nextMove(handed(200_000, { percent: 80, quietSoon: true }))).toMatchObject({ key: 'compact', label: 'Compact' })
   expect(nextMove(handed(180_000, { percent: 90 }))).toMatchObject({ key: 'compact' })
   expect(nextMove(handed(180_000, { percent: 90, isWorking: true }))).toMatchObject({ key: 'compactAfter' })
@@ -86,9 +86,9 @@ test('under the warning size there is no move', () => {
 })
 
 test('a heavy context parks before quiet hours or a lapse, or compacts with no hand-off message', () => {
-  expect(nextMove(seen(250_000, { quietSoon: true, handoff: 'Write a handoff.' }))).toMatchObject({ key: 'park', label: 'Park' })
-  expect(nextMove(seen(250_000, { cache: { phase: 'near' }, handoff: 'Write a handoff.' }))?.reason).toContain('The cache lapses soon')
-  expect(nextMove(seen(250_000, { quietSoon: true }))).toMatchObject({ key: 'compact', label: 'Compact' })
+  expect(nextMove(seen(300_000, { quietSoon: true, handoff: 'Write a handoff.' }))).toMatchObject({ key: 'park', label: 'Park' })
+  expect(nextMove(seen(300_000, { cache: { phase: 'near' }, handoff: 'Write a handoff.' }))?.reason).toContain('The cache lapses soon')
+  expect(nextMove(seen(300_000, { quietSoon: true }))).toMatchObject({ key: 'compact', label: 'Compact' })
 })
 
 test('a full context hands off, or compacts with no hand-off message', () => {

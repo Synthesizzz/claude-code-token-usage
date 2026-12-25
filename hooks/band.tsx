@@ -495,7 +495,7 @@ export async function drawBand($: Parameters<DrawBandHook>[0], e: Parameters<Dra
           ? 'Coloured by its share of the window, from 60% and 85%: /tokens weight 200k 400k colours it by its size.'
           : `Yellow from ${shortTokens(style.weight.warn)}, red from ${shortTokens(style.weight.full)}: /tokens weight sets the sizes.`,
       ].join(' ')
-      // Under 250k the band offers no Hand off, so its hints name none either.
+      // Under 300k the band offers no Hand off, so its hints name none either.
       const isHandOffSize = seen.tokens !== null && seen.tokens >= HANDOFF_AT
       const hints = cacheHints(idleTokens, { ...(await pricing($, ttl, paused?.usd ?? null)), handoff: isHandOffSize ? handoff : '' })
       const hinted = [
